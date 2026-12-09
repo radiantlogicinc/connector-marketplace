@@ -1,0 +1,13 @@
+version: v1
+templates:
+  - ref: functions_v1
+
+  - ref: agent-canonical-model-mapping-v1
+    template-transformations:
+      - suffix:
+          - ai-agents
+        with: -azureaifoundry  # "-" + your data source name
+    template-overload:
+      source-objects:
+        - name: ai-agents-azureaifoundry  # ai-agents + the suffix above
+          datasource: IDO_AzureAIFoundry  # your-real-datasource name
