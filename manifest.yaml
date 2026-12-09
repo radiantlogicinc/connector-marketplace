@@ -1,0 +1,383 @@
+# Connector Marketplace manifest
+
+schemaVersion: "1.0"
+
+connectors:
+
+  # ---------------------------------------------------------------------------
+  # agentic-aws-bedrock
+  # ---------------------------------------------------------------------------
+  - id: "8903ba1b-51c4-4045-80fe-4dc857857cff"
+    name: AWS Bedrock
+    description: Reads the AI agents in Amazon Bedrock Agents and Amazon Bedrock AgentCore.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "5b36f114-4353-4cad-b484-3298ad2a390b"
+        name: agent-canonical-model-mapping-v1
+        version: 1
+        status: active
+        file: shared-resources/agent-canonical-model-mapping-v1.yaml
+        sha256: "527057cf3bbadcdebd84010f7368004317d084603ecae8df9164387ba8fab44a"
+        overloadExample: none
+        minimumVersions: { idp: "3.0.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "1.0.1"
+        status: active
+        buildPath: agentic-aws-bedrock/builds/aws-bedrock-connector-1.0.1.jar
+        sha256: "4e32ead47b365f9041735c0e0acf64809543e1f377c1b857636b6b88cecff21c"
+        minimumVersions: { iddm: "9.2.0", idp: "3.0.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [observability]       # agentic source; runs on IDDM but designed for observability
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/agentic-aws-bedrock/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/agentic-aws-bedrock/user-guide.md
+        mappingProfiles: ["5b36f114-4353-4cad-b484-3298ad2a390b"]   # agent-canonical-model-mapping-v1
+      - version: "1.0.0"
+        status: deprecated  # replaced by 1.0.1
+        buildPath: agentic-aws-bedrock/builds/aws-bedrock-connector-1.0.0.jar
+        sha256: "4278b38cf4a7de35fc9ae46179cadef61a8c86160b55be258a147c92bcf1ae51"
+        minimumVersions: { iddm: "9.2.0", idp: "3.0.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/e7cb8e562e699d26fea958ad70f96bf54e9310bc/agentic-aws-bedrock/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/e7cb8e562e699d26fea958ad70f96bf54e9310bc/agentic-aws-bedrock/user-guide.md
+        mappingProfiles: ["5b36f114-4353-4cad-b484-3298ad2a390b"]   # agent-canonical-model-mapping-v1
+
+  # ---------------------------------------------------------------------------
+  # cyberark-privilege-cloud
+  # ---------------------------------------------------------------------------
+  - id: "3eb231a0-0884-44f3-9601-4a5cd6bd7467"
+    name: CyberArk Privilege Cloud
+    description: Reads and manages CyberArk Privilege Cloud users and roles, and reads safes, accounts and directory services.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "2956f836-2696-404a-800e-0c1eecbb08c2"
+        name: cyberark-privilege-cloud-mapping-profile-v1
+        version: 1
+        status: active
+        file: cyberark-privilege-cloud/resources/cyberark-privilege-cloud-mapping-profile-v1.yaml
+        sha256: "12fec18cb70d114d2dec5efe3c6e5ccb8b4ab0da9488f1dad253c3957b023236"
+        overloadExample:
+          file: cyberark-privilege-cloud/resources/cyberark-privilege-cloud-mapping-overload-example-v1.yaml
+          sha256: "0a0ba1f40fc9eaa3cd9aad566523468767b29053eba224fa9d5ee3d8f490e294"
+        minimumVersions: { idp: "2.1.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "1.0.0"
+        status: active
+        buildPath: cyberark-privilege-cloud/builds/CyberArk_Privilege_Cloud_Connector_v1.0.0.jar
+        sha256: "6292053ad6641d5fd0c17495ce5d9faa2ecaca53d92968e6e374b64f307c060c"
+        minimumVersions: { iddm: "8.3.0", idp: "2.1.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [unify, observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/cyberark-privilege-cloud/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/cyberark-privilege-cloud/user-guide.md
+        mappingProfiles: ["2956f836-2696-404a-800e-0c1eecbb08c2"]   # cyberark-privilege-cloud-mapping-profile-v1
+
+  # ---------------------------------------------------------------------------
+  # google-cloud-agents
+  # ---------------------------------------------------------------------------
+  - id: "9eea0fc0-ae38-443b-9dfe-ad42ba454421"
+    name: Google Cloud Agents
+    description: Reads the AI agents in the configured Google Cloud projects.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "7e59ce12-e7db-4195-acb8-3519f1df4d97"
+        name: agent-canonical-model-mapping-v1
+        version: 1
+        status: active
+        file: shared-resources/agent-canonical-model-mapping-v1.yaml
+        sha256: "527057cf3bbadcdebd84010f7368004317d084603ecae8df9164387ba8fab44a"
+        overloadExample: none
+        minimumVersions: { idp: "3.0.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "0.9.4"
+        status: active
+        buildPath: google-cloud-agents/builds/google-cloud-agents-connector-0.9.4.jar
+        sha256: "27e97dfea4698a8d16542946d6abd43fc2cde8ae4c2f601a9f6bc0b086545466"
+        minimumVersions: { iddm: "9.2.0", idp: "3.0.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-only
+        platformCapabilities: [observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/google-cloud-agents/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/google-cloud-agents/user-guide.md
+        mappingProfiles: ["7e59ce12-e7db-4195-acb8-3519f1df4d97"]   # agent-canonical-model-mapping-v1
+      - version: "0.9.3"
+        status: deprecated
+        buildPath: google-cloud-agents/builds/google-cloud-agents-connector-0.9.3.jar
+        sha256: "1ddc049ab98d5f790abc6ce2d48b59fea05de9074064c0791f146a1a725a09ec"
+        minimumVersions: { iddm: "9.2.0", idp: "3.0.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-only
+        platformCapabilities: [observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/google-cloud-agents/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/google-cloud-agents/user-guide.md
+        mappingProfiles: ["7e59ce12-e7db-4195-acb8-3519f1df4d97"]   # agent-canonical-model-mapping-v1
+      - version: "0.9.2"
+        status: withdrawn
+        buildPath: google-cloud-agents/builds/google-cloud-agents-connector-0.9.2.jar
+        sha256: "7150d77ff60482bb7d06a68ca07eebeb854f2c6f7f9c8b5aba54737fd42b6cef"
+        minimumVersions: { iddm: "9.2.0", idp: "3.0.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-only
+        platformCapabilities: [observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/c52c889ef073a19581afc9ec96adf66c9c27cc67/google-cloud-agents/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/c52c889ef073a19581afc9ec96adf66c9c27cc67/google-cloud-agents/user-guide.md
+        mappingProfiles: [] # the profile is officially supported beginning in 0.9.3, though it was published while 0.9.2 was active
+
+  # ---------------------------------------------------------------------------
+  # microsoft-active-directory
+  # ---------------------------------------------------------------------------
+  - id: "c0ea8ea3-1d10-47ed-9ed8-99419cc124fa"
+    name: Microsoft Active Directory
+    description: Reads and manages Microsoft Active Directory over LDAP.
+    kind: classic
+    dataSourceType: ldap
+    mappingProfiles:                             # in release order, newest first
+      - id: "d225eeac-302e-4bcf-adf2-9b11a4edc486"
+        name: microsoft-active-directory-mapping-profile-v1
+        version: 1
+        status: active
+        file: microsoft-active-directory/resources/microsoft-active-directory-mapping-profile-v1.yaml
+        sha256: "78b222b0206f4c40826dffc34714c0cb396972a67a5f75a76370cb4dc5882caa"
+        overloadExample:
+          file: microsoft-active-directory/resources/microsoft-active-directory-mapping-overload-example-v1.yaml
+          sha256: "c097c92edb16d7c8cf254fe557a76b5256b9a786d585c4d7c4cd55dcb0449239"
+        minimumVersions: { idp: "2.4.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "8.2.0"
+        status: active
+        minimumVersions: { iddm: "8.2.0", idp: "2.4.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [unify, observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/microsoft-active-directory/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/microsoft-active-directory/user-guide.md
+        mappingProfiles: ["d225eeac-302e-4bcf-adf2-9b11a4edc486"]   # microsoft-active-directory-mapping-profile-v1
+
+  # ---------------------------------------------------------------------------
+  # microsoft-azure-ai-foundry
+  # ---------------------------------------------------------------------------
+  - id: "62c8dbcf-5336-4de3-8188-3f1f5001aa91"
+    name: Microsoft Azure AI Foundry
+    description: Reads the AI agents in Azure AI Foundry for one Azure subscription.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "16fc3b88-5935-4d9e-9766-493713d4adcf"
+        name: agent-canonical-model-mapping-v1
+        version: 1
+        status: active
+        file: shared-resources/agent-canonical-model-mapping-v1.yaml
+        sha256: "527057cf3bbadcdebd84010f7368004317d084603ecae8df9164387ba8fab44a"
+        overloadExample:
+          file: microsoft-azure-ai-foundry/resources/microsoft-azure-ai-foundry-mapping-overload-example-v1.yaml
+          sha256: "276d1f55a3219e6023f8e1cc203bd9960b7e5e3b14b3bf87a3f31a98e4070cf2"
+        minimumVersions: { idp: "3.0.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "0.9.2"
+        status: active
+        buildPath: microsoft-azure-ai-foundry/builds/microsoft-azure-ai-foundry-connector-0.9.2.jar
+        sha256: "45ac6aa2c2d9fdadf65e42ae345fdb7af543ef91e0e369d66a37f4fcd08a8a44"
+        minimumVersions: { iddm: "9.2.0", idp: "3.0.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/microsoft-azure-ai-foundry/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/microsoft-azure-ai-foundry/user-guide.md
+        mappingProfiles: ["16fc3b88-5935-4d9e-9766-493713d4adcf"]   # agent-canonical-model-mapping-v1
+
+  # ---------------------------------------------------------------------------
+  # microsoft-entra-id
+  # ---------------------------------------------------------------------------
+  - id: "8c6388f5-3694-41e8-9878-8ab8cc417631"
+    name: Microsoft Entra ID
+    description: Reads and manages Microsoft Entra ID through Microsoft Graph.
+    kind: classic
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "0718d0dd-b57f-42f1-b70c-2a072a4b2efb"
+        name: microsoft-entra-id-mapping-profile-v1
+        version: 1
+        status: active
+        file: microsoft-entra-id/resources/microsoft-entra-id-mapping-profile-v1.yaml
+        sha256: "d4fe0deeb299c358933eb972b3e8c986b973d7e0d206372f82700ae1f5a4e0ec"
+        overloadExample:
+          file: microsoft-entra-id/resources/microsoft-entra-id-mapping-overload-example-v1.yaml
+          sha256: "12640207f086dbbdb68895142c4f1f0ac7270f5069fd3292ed0c02492dfc69c0"
+        minimumVersions: { idp: "2.4.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "8.2.0"
+        status: active
+        minimumVersions: { iddm: "8.2.0", idp: "2.4.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [unify, observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/microsoft-entra-id/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/microsoft-entra-id/user-guide.md
+        mappingProfiles: ["0718d0dd-b57f-42f1-b70c-2a072a4b2efb"]   # microsoft-entra-id-mapping-profile-v1
+
+  # ---------------------------------------------------------------------------
+  # okta  (classic: ships inside IDDM)
+  # ---------------------------------------------------------------------------
+  - id: "501d2147-b53f-4b36-a21e-c6fad15fcb8c"
+    name: Okta (Classic)
+    description: Reads and manages Okta users and groups, and reads Okta applications.
+    kind: classic
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "c92d40d0-dae1-41ad-aa0d-7fb25d0babec"
+        name: okta-mapping-profile-v1
+        version: 1
+        status: active
+        file: okta/resources/okta-mapping-profile-v1.yaml
+        sha256: "17a2bcb0c7c8fc78a4c7ff6621d9a81d0ac44bb0a81e58e9d8ec77534b718579"
+        overloadExample:
+          file: okta/resources/okta-mapping-overload-example-v1.yaml
+          sha256: "262932a9f841b69a30ee9f836026fb16df5d58a5a9972c2375354147c72bf0ec"
+        minimumVersions: { idp: "2.4.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "8.2.0"
+        status: active
+        minimumVersions: { iddm: "8.2.0", idp: "2.4.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [unify, observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/okta/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/okta/user-guide.md
+        mappingProfiles: ["c92d40d0-dae1-41ad-aa0d-7fb25d0babec"]   # okta-mapping-profile-v1
+
+  # ---------------------------------------------------------------------------
+  # okta-sdk
+  # ---------------------------------------------------------------------------
+  - id: "a7cb9a53-2d6d-4c77-baa4-caeca5edc2d2"
+    name: Okta (SDK)
+    description: Reads and manages Okta users and groups, and reads Okta applications.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles: []
+    releases:
+      - version: "1.0.0"
+        status: active
+        buildPath: okta-sdk/builds/okta-connector-1.0.0.jar
+        sha256: "de7f38ec22f42e875fe7504a6d09f86545fa5487442815a6b5f681c75aacb9b5"
+        minimumVersions: { iddm: "9.0.0", idp: unsupported }   # readme: IDP "Not supported"
+        incompatibleVersions: { iddm: [] }          # idp left out because it's unsupported
+        accessMode: read-write
+        platformCapabilities: [unify]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/okta-sdk/readme.md
+        userGuide: none                             # readme: documentation "Not available"
+        mappingProfiles: []
+
+  # ---------------------------------------------------------------------------
+  # sailpoint-identity-security-cloud
+  # ---------------------------------------------------------------------------
+  - id: "bde1129a-0104-466e-ac4d-55b158902ce3"
+    name: SailPoint Identity Security Cloud
+    description: Reads and manages SailPoint Identity Security Cloud access profiles, accounts, roles, entitlements and sources, and reads public identities.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "182c9634-e1bc-440b-8156-688ed6babe6c"
+        name: sailpoint-identity-security-cloud-mapping-profile-v1
+        version: 1
+        status: active
+        file: sailpoint-identity-security-cloud/resources/sailpoint-identity-security-cloud-mapping-profile-v1.yaml
+        sha256: "6586ff77af90f8d3dd009345142c3c365f879dd7949507049356aac070937838"
+        overloadExample:
+          file: sailpoint-identity-security-cloud/resources/sailpoint-identity-security-cloud-mapping-overload-example-v1.yaml
+          sha256: "88caa854db8ffe5f1b70dfb4faf2cad1bd2dbc635cd6a6fa2e8a39239ff98ea1"
+        minimumVersions: { idp: "2.2.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "1.0.1"
+        status: active
+        buildPath: sailpoint-identity-security-cloud/builds/sailpoint-isc-v3-connector-1.0.1.jar
+        sha256: "08664c0f1f53dae8e96a5813debfc8401ef027cddaf638dad4648d8a9267ba34"
+        minimumVersions: { iddm: "8.4.0", idp: "2.2.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [unify, observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/sailpoint-identity-security-cloud/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/sailpoint-identity-security-cloud/user-guide.md
+        mappingProfiles: ["182c9634-e1bc-440b-8156-688ed6babe6c"]   # sailpoint-identity-security-cloud-mapping-profile-v1
+
+  # ---------------------------------------------------------------------------
+  # servicenow
+  # ---------------------------------------------------------------------------
+  - id: "afb91372-9a6a-48da-9b6e-3887b3efee44"
+    name: ServiceNow
+    description: Reads and manages ServiceNow users, groups and roles.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles:                             # in release order, newest first
+      - id: "c5dfd835-d56e-4263-86ea-f418878702a5"
+        name: servicenow-mapping-profile-v1
+        version: 1
+        status: active
+        file: servicenow/resources/servicenow-mapping-profile-v1.yaml
+        sha256: "9a080021ee7074bce8434d09a98d80da918634d007c5a4dc716952e3d885927e"
+        overloadExample:
+          file: servicenow/resources/servicenow-mapping-overload-example-v1.yaml
+          sha256: "8d67027190442c64a94bc899a4e356b38f1ee714f46a8bdd8c585a83077251d0"
+        minimumVersions: { idp: "2.4.0" }
+        incompatibleVersions: { idp: [] }
+    releases:
+      - version: "1.0.0"
+        status: active
+        buildPath: servicenow/builds/servicenow-connector-1.0.0.jar
+        sha256: "d002d92eef95b326ccb824f4841ebe225b222aec8e087218b8769cfbfa4592a7"
+        minimumVersions: { iddm: "8.3.0", idp: "2.4.0" }
+        incompatibleVersions: { iddm: [], idp: [] }
+        accessMode: read-write
+        platformCapabilities: [unify, observability]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/servicenow/readme.md
+        userGuide: https://github.com/radiantlogicinc/connector-marketplace/blob/main/servicenow/user-guide.md
+        mappingProfiles: ["c5dfd835-d56e-4263-86ea-f418878702a5"]   # servicenow-mapping-profile-v1
+
+  # ---------------------------------------------------------------------------
+  # workday
+  # ---------------------------------------------------------------------------
+  - id: "8c0cf591-9200-411c-94f1-30d6a1eba627"
+    name: Workday
+    description: Reads Workday workers, jobs, job postings, supervisory organizations and security data.
+    kind: sdk
+    dataSourceType: custom
+    mappingProfiles: []
+    releases:
+      - version: "1.0.0"
+        status: active
+        buildPath: workday/builds/workday-connector-1.0.0.jar
+        sha256: "8b6333b7a6b574fbb6747b73ededb9772b3d3c7e9a6c8d82cf67c62b7da6ed36"
+        minimumVersions: { iddm: "8.3.1", idp: unsupported }
+        incompatibleVersions: { iddm: [] }          # idp left out because it's unsupported
+        accessMode: read-only                       # search only
+        platformCapabilities: [unify]
+        certification: certified
+        readme: https://github.com/radiantlogicinc/connector-marketplace/blob/main/workday/readme.md
+        userGuide: none
+        mappingProfiles: []
